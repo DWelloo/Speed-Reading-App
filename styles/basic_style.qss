@@ -1,0 +1,32 @@
+QToolButton {
+    background: #00c2a8;
+    color: #00c2a8;
+    border: 1px solid #000000;
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+QToolButton:hover { background: #0079ac; }
+QToolButton:pressed { background: #004db3; }
+QToolButton:checked { background: #004db3; }
+
+QSlider::groove:horizontal {
+    height: 6px;
+    background: #0079ac;
+    border-radius: 3px;
+}
+QSlider::handle:horizontal {
+    width: 14px;
+    margin: -5px 0;
+    border-radius: 7px;
+    background: #5a8cff;
+}
+QSlider::sub-page:horizontal {
+    background: #5a8cff;
+    border-radius: 3px;
+}
+
+#spritzPanel {
+    border: 2px solid #cfd4d6;
+    border-radius: 10px;
+    background: #f4f5f6;
+}

@@ -1,0 +1,93 @@
+QLabel { color: #ffffff; }
+
+                QLineEdit {
+                    background: #1a1a1a;
+                    color: #ffffff;
+                    border: 1px solid #3a3a3a;
+                    border-radius: 6px;
+                    padding: 4px 6px;
+                }
+                QLineEdit:focus { border: 1px solid #5a8cff; }
+
+                QToolButton {
+                    background: #00c2a8;
+                    color: #00c2a8;
+                    border: 1px solid #ffffff;
+                    border-radius: 6px;
+                    padding: 4px 8px;
+                }
+                QToolButton:hover { background: #0079ac; }
+                QToolButton:pressed { background: #004db3; }
+                QToolButton:checked { background: #004db3; }
+
+                QSlider::groove:horizontal {
+                    height: 6px;
+                    background: #0079ac;
+                    border-radius: 3px;
+                }
+                QSlider::handle:horizontal {
+                    width: 14px;
+                    margin: -5px 0;
+                    border-radius: 7px;
+                    background: #5a8cff;
+                }
+                QSlider::sub-page:horizontal {
+                    background: #5a8cff;
+                    border-radius: 3px;
+                }
+
+QMenuBar {
+    background-color: #1e1e1e;
+    color: #ffffff;
+}
+
+QMenuBar::item {
+    background: transparent;
+    padding: 4px 10px;
+}
+
+QMenuBar::item:selected {
+    background-color: #2d2d2d;
+}
+
+QMenuBar::item:pressed {
+    background-color: #3a3a3a;
+}
+
+/* DROP-DOWN MENU */
+QMenu {
+    background-color: #1e1e1e;
+    color: #ffffff;
+    border: 1px solid #3a3a3a;
+}
+
+QMenu::item {
+    padding: 6px 22px;
+}
+
+QMenu::item:selected {
+    background-color: #2d2d2d;
+}
+
+QMenu::separator {
+    height: 1px;
+    background: #3a3a3a;
+    margin: 4px 8px;
+}
+
+/* CHECKMARK / RADIO indicator (dla light/dark/system jako akcje checkowalne) */
+QMenu::indicator {
+    width: 14px;
+    height: 14px;
+    margin-left: 6px;
+}
+
+QMenu::indicator:checked {
+    image: none; /* zostaw domyślne, albo podepnij własną ikonę */
+}
+
+#spritzPanel {
+    border: 2px solid #3a3a3a;
+    border-radius: 10px;
+    background: #1e1e1e;
+}
