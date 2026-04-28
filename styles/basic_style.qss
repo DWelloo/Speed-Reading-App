@@ -25,6 +25,56 @@ QSlider::sub-page:horizontal {
     border-radius: 3px;
 }
 
+QMenuBar {
+    background-color: #1e1e1e;
+    color: #ffffff;
+}
+
+QMenuBar::item {
+    background: transparent;
+    padding: 4px 10px;
+}
+
+QMenuBar::item:selected {
+    background-color: #6a6a6a;
+}
+
+QMenuBar::item:pressed {
+    background-color: #3a3a3a;
+}
+
+/* DROP-DOWN MENU */
+QMenu {
+    background-color: #a4a4a4;
+    color: #ffffff;
+    border: 1px solid #3a3a3a;
+}
+
+QMenu::item {
+    padding: 6px 22px;
+}
+
+QMenu::item:selected {
+    background-color: #2d2d2d;
+}
+
+QMenu::separator {
+    height: 1px;
+    background: #dfdfdf;
+    margin: 4px 8px;
+}
+
+/* CHECKMARK / RADIO indicator (dla light/dark/system jako akcje checkowalne) */
+QMenu::indicator {
+    width: 14px;
+    height: 14px;
+    margin-left: 6px;
+}
+
+QMenu::indicator:checked {
+    image: none; /* zostaw domyślne, albo podepnij własną ikonę */
+}
+
 #spritzPanel {
     border: 2px solid #cfd4d6;
     border-radius: 10px;

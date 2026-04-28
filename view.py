@@ -24,10 +24,11 @@ DEFAULT_WORDS_PER_MINUTE = 300
 DEFAULT_FONT_SIZE = 16
 DEFAULT_FONT = "Arial"
 
-DARK_THEME_STYLESHEET = "styles/dark_style.qss"
-BASIC_THEME_STYLESHEET = "styles/basic_style.qss"
+DARK_THEME_STYLESHEET = rf"src\speed_reading_app\styles\dark_style.qss"
+BASIC_THEME_STYLESHEET = rf"src\speed_reading_app\styles\basic_style.qss"
 
 from spritz_display_widget import SpritzDisplay
+from quiz_window import QuizWindow
 
 class MainWindow(QMainWindow):
     def __init__(self, vm):
@@ -97,6 +98,10 @@ class MainWindow(QMainWindow):
         speed_box.setValidator(QIntValidator(MIN_WORDS_PER_MINUTE, MAX_WORDS_PER_MINUTE, self))
         speed_box.setMaximumWidth(STANDARD_WIDTH)
         speed_box.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
+        speed_box.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
+        speed_box.editingFinished.connect(
+            lambda: self.centralWidget().setFocus()
+        )
 
         btn_group = QButtonGroup(self)
         btn_group.setExclusive(True)
@@ -142,6 +147,12 @@ class MainWindow(QMainWindow):
         load_btn.setIcon(style.standardIcon(QStyle.StandardPixmap.SP_ArrowUp))
         load_btn.clicked.connect(self.vm.load_text)
 
+        evaluation_btn = QToolButton()
+        evaluation_btn.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
+        evaluation_btn.setFixedWidth(TOOL_BUTTON_WIDTH)
+        evaluation_btn.setIcon(style.standardIcon(QStyle.StandardPixmap.SP_FileDialogDetailedView))
+        evaluation_btn.clicked.connect(self._open_quiz)
+
         fast_forward_btn = QToolButton()
         fast_forward_btn.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
         fast_forward_btn.setFixedWidth(TOOL_BUTTON_WIDTH)
@@ -156,6 +167,7 @@ class MainWindow(QMainWindow):
 
         top_layout = QHBoxLayout()
         top_layout.addWidget(load_btn, alignment=Qt.AlignmentFlag.AlignLeft)
+        top_layout.addWidget(evaluation_btn, alignment=Qt.AlignmentFlag.AlignLeft)
         top_layout.addStretch(1)
 
         speed_layout = QHBoxLayout()
@@ -194,6 +206,11 @@ class MainWindow(QMainWindow):
         fast_forward_shortcut.activated.connect(lambda: fast_forward_btn.click())
         fast_rewind_shortcut.activated.connect(lambda: fast_rewind_btn.click())
         reset_shortcut.activated.connect(lambda: reset_tool_button.click())
+
+    def _open_quiz(self):
+        self._quiz_window = QuizWindow(self.vm)
+        self._quiz_window.show()
+        self.vm.generate_quiz_async()
 
     def apply_theme(self, mode: str):
         app = QApplication.instance()
